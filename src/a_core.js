@@ -135,13 +135,13 @@ function person(x, y, k, o = {}) {
   const wk = ph == null ? 0 : Math.sin(ph), run = pose === 'run' ? 1.55 : 1, bob = ph == null ? Math.sin(t * 1.8 + id) * .9 : Math.abs(Math.cos(ph)) * 4.5 * run;
   if (!o.nosh) shadow(x, y + 2, 46 * s, .5);
   c.save(); c.translate(x, y); c.scale(d * s, s); c.lineCap = 'round';
-  if (pose === 'slide') { c.translate(-20, 6); c.rotate(-1.05); } if (pose === 'jump') c.rotate(.08); if (pose === 'run') c.rotate(.13);
-  const fem = k.fem, top = k.top, bot = k.bot, wd = k.wide ? 1.2 : fem ? .84 : k.thin ? .92 : 1;
+  if (pose === 'jump') c.rotate(.08); if (pose === 'run') c.rotate(.13);
+  const cr = pose === 'crouch', lean = a => { if (cr) { c.translate(0, -106); c.rotate(a); c.translate(0, 106); } }, fem = k.fem, top = k.top, bot = k.bot, wd = k.wide ? 1.2 : fem ? .84 : k.thin ? .92 : 1;
   // bacaklar
   const leg = (sg, sw, far) => {
     let a1 = sw * .52 * run, a2 = a1 + (sw < 0 || ph == null ? 0 : 0) - Math.max(0, Math.cos((ph || 0) + (sg > 0 ? 0 : Math.PI))) * .75 * (ph == null ? 0 : run);
     if (pose === 'jump') { a1 = sg > 0 ? .95 : -.5; a2 = sg > 0 ? -.25 : -1.3; } if (pose === 'slide') { a1 = sg > 0 ? .5 : .1; a2 = sg > 0 ? .1 : -.5; } if (pose === 'kneel') { a1 = sg > 0 ? 1.35 : .1; a2 = sg > 0 ? 0 : -1.45; }
-    const hx_ = sg * 7.5 * wd, hy = -108 - bob + (pose === 'kneel' ? 42 : 0), kx = hx_ + Math.sin(a1) * 52, ky = hy + Math.cos(a1) * 52, ax = kx + Math.sin(a2) * 50, ay = Math.min(-5, ky + Math.cos(a2) * 50), col = far ? sh(bot, -.35) : bot;
+    const hx_ = sg * 7.5 * wd, hy = -108 - bob + (pose === 'kneel' ? 42 : cr ? 36 : 0); if (cr) { const p = (ph || 0) + (sg > 0 ? 0 : Math.PI), fx = hx_ + Math.sin(p) * 40, fy = -7 - Math.max(0, Math.cos(p)) * 17, dx = fx - hx_, dy = fy - hy, q = Math.min(100, Math.hypot(dx, dy)), b0 = Math.atan2(dx, dy), b1 = Math.acos(clamp((52 * 52 + q * q - 2500) / (104 * q), -1, 1)); a1 = b0 + b1; const kx = hx_ + Math.sin(a1) * 52, ky = hy + Math.cos(a1) * 52; a2 = Math.atan2(fx - kx, fy - ky); } const kx = hx_ + Math.sin(a1) * 52, ky = hy + Math.cos(a1) * 52, ax = kx + Math.sin(a2) * 50, ay = Math.min(-5, ky + Math.cos(a2) * 50), col = far ? sh(bot, -.35) : bot;
     if (fem) { const q = far ? sh(k.skin, -.35) : sh(k.skin, -.12); taper(hx_, hy, 13, kx, ky + 4, 11, sh(bot, far ? -.5 : -.3)); taper(kx, ky, 7, ax, ay, 4.2, q); c.save(); c.translate(ax, ay); c.rotate(-Math.max(-.4, a2) * .6); SV('M-6-2C-6 4-7 6-6 8L-3 8L-2 5L8 8L17 8C17 4 9 0 5-4z', k.kid ? '#3a2620' : '#1c1518'); c.restore(); }
     else { const g = lin(kx - 12, 0, kx + 12, 0, sh(col, -.3), sh(col, .1), sh(col, -.15)); taper(hx_, hy, 13 * wd, kx, ky, 9.5, g); taper(kx, ky, 9.5, ax, ay, 7.5, g); c.save(); c.translate(ax, ay); c.rotate(-Math.max(-.5, a2) * .7); SV('M-8-4C-9 4-9 6-8 8L19 8C20 3 12-1 6-5z', lin(0, -4, 0, 8, '#4a4048', '#120e14')); c.restore(); }
   };
@@ -155,12 +155,12 @@ function person(x, y, k, o = {}) {
   if (pose === 'tray') B = [.5, 2.35]; if (pose === 'write') { A = [.45, 1.5]; B = [.55, 1.75 + Math.sin(t * 9) * .05]; }
   if (pose === 'work') { A = [.5, 1.4]; B = [.8 + Math.sin(t * 4) * .25, 1.7 + Math.sin(t * 4) * .3]; }
   if (pose === 'wheel') { A = [1, 1.35 + Math.sin(t) * .15]; B = [1.25, 1.6 - Math.sin(t) * .15]; }
-  if (pose === 'jump') { A = [-1.4, -.9]; B = [1.6, 2.2]; } if (pose === 'slide') { A = [-1, -.6]; B = [.9, 1.5]; }
+  if (pose === 'jump') { A = [-1.4, -.9]; B = [1.6, 2.2]; } if (cr) { A = [-wk * .7 - .5, -wk * .7 + .5]; B = [1.5, 2.75]; }
   if (pose === 'fear') { A = [.6, 2.4 + g1 * .06]; B = [.7, 2.6 - g1 * .06]; } if (pose === 'wave') B = [2.5, 2.9 + Math.sin(t * 7) * .45]; if (pose === 'kneel' || pose === 'help') { A = [.9, 1.3]; B = [1.1, 1.5]; } if (pose === 'fold') { A = [.35, 1.9]; B = [.25, 1.75]; } if (pose === 'binoc') { A = [1.1, 2.6]; B = [1.2, 2.6]; }
-  const by = -bob + (pose === 'kneel' ? 42 : 0); c.translate(0, by);
+  const by = -bob + (pose === 'kneel' ? 42 : cr ? 36 : 0); c.translate(0, by); c.save(); lean(.92);
   const arm = (sx, a, far) => { const q = far ? sh(armc, -.34) : armc, ex = sx + Math.sin(a[0]) * 40, ey = -167 + Math.cos(a[0]) * 40, hx2 = ex + Math.sin(a[1]) * 37, hy2 = ey + Math.cos(a[1]) * 37, g = lin(ex - 10, ey - 10, ex + 10, ey + 10, sh(q, .12), q, sh(q, -.28)); taper(sx, -167, fem ? 9 : 11.5, ex, ey, fem ? 6.5 : 8.5, g); taper(ex, ey, fem ? 6.5 : 8.5, hx2, hy2, fem ? 4.5 : 6.5, k.cl === 'overall' && !far ? sh(k.skin, -.08) : k.cl === 'gown' && !k.kid ? (far ? sh(k.skin, -.3) : k.skin) : g); if (k.cl !== 'gown' && k.cl !== 'overall') O(hx2, hy2, 6.3, far ? sh('#ece6d8', -.3) : '#ece6d8'); const qx = hx2 + Math.sin(a[1]) * 7, qy = hy2 + Math.cos(a[1]) * 7; E(qx, qy, 5.5, 7.5, far ? sh(k.skin, -.3) : k.skin, -a[1]); return [qx, qy]; };
-  arm(-17 * wd, A, 1);
-  c.translate(0, -by); leg(1, wk, 0); c.translate(0, by);
+  arm(-17 * wd, A, 1); c.restore();
+  c.translate(0, -by); leg(1, wk, 0); c.translate(0, by); c.save(); lean(.92);
   // gövde
   const side = (q) => lin(-28 * wd, 0, 28 * wd, 0, sh(q, -.38), [.35, q], [.72, sh(q, .16)], [1, sh(q, -.08)]);
   taper(1, -178, 8.5, 2, -192, 8, sh(k.skin, -.22));
@@ -186,8 +186,8 @@ function person(x, y, k, o = {}) {
   const hd = arm(17 * wd, B, 0);
   if (pose === 'tray') { E(hd[0] + 3, hd[1] - 9, 27, 4.5, lin(0, hd[1] - 13, 0, hd[1] - 4, '#f4f6f5', '#8b9598')); RR(hd[0] - 12, hd[1] - 25, 8, 15, 2, 'rgba(240,230,200,.9)'); RR(hd[0] + 4, hd[1] - 31, 9, 21, 3, '#2f5a3f'); R(hd[0] + 6, hd[1] - 38, 5, 9, '#2f5a3f'); }
   if (pose === 'write') { P([hd[0] - 12, hd[1] - 2, hd[0] + 8, hd[1] - 8, hd[0] + 12, hd[1] + 14, hd[0] - 8, hd[1] + 20], '#f3ead2'); }
-  c.save(); c.translate(3 + (k.wide ? 1 : 0), -216 + Math.sin(t * 1.8 + id) * .4); const hs = k.kid ? .53 : .425; c.rotate((pose === 'run' ? -.08 : 0) + Math.sin(t * .8 + id) * .02); c.scale(hs, hs); head(k, { blink: (t * .9 + id) % 4 < .09, mouth: o.mouth, mood: o.mood, look: o.look }); c.restore();
-  c.restore();
+  c.save(); c.translate(3 + (k.wide ? 1 : 0), -216 + Math.sin(t * 1.8 + id) * .4); const hs = k.kid ? .53 : .425; c.rotate((pose === 'run' ? -.08 : cr ? -.72 : 0) + Math.sin(t * .8 + id) * .02); c.scale(hs, hs); head(k, { blink: (t * .9 + id) % 4 < .09, mouth: o.mouth, mood: o.mood, look: o.look }); c.restore();
+  c.restore(); c.restore();
 }
 // konuşma portresi, w x h tuvale
 function bust(k, w, h, o = {}) {
