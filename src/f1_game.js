@@ -18,7 +18,7 @@ const canConf = k => !G.conf.includes(k) && (k === 'velten' ? dd('d_hide') : DED
 const skyMode = () => { const h = hm() / 60; if (G.ch === 3) return h < 14.5 ? 'grey' : 'storm'; return h < 6 || h >= 21 ? 'night' : h < 8.5 ? 'gold' : h < 17 ? 'day' : h < 19.3 ? 'gold' : 'dusk'; };
 // ---- boyut ----
 let PT = 0;
-function resize() { dpr = Math.min(2, devicePixelRatio || 1); const W = innerWidth, H = innerHeight; if (W * H * dpr * dpr > 3.6e6) dpr = Math.max(1, Math.sqrt(3.6e6 / W / H)); cv.width = W * dpr; cv.height = H * dpr; PT = W < H * .82 ? 1 : 0; document.body.classList.toggle('pt', !!PT); document.documentElement.style.setProperty('--bs', CFG.big ? 1.18 : 1); S.W = cv.width; S.H = cv.height; view(); }
+function resize() { dpr = Math.min(2, devicePixelRatio || 1); const W = innerWidth, H = innerHeight; if (W * H * dpr * dpr > 3.6e6) dpr = Math.max(1, Math.sqrt(3.6e6 / W / H)); cv.width = W * dpr; cv.height = H * dpr; PT = 0; document.body.classList.toggle('pt', !!PT); document.documentElement.style.setProperty('--bs', CFG.big ? 1.18 : 1); S.W = cv.width; S.H = cv.height; view(); }
 function view(minW = 0) { const q = PT ? S.H * .6 : S.H; let k = q / 720, vw = S.W / k; if (minW && vw < minW) { k = S.W / minW; vw = minW; } S.k = k; S.vw = vw; S.sh = q; S.top = Math.max(0, (q - 720 * k) * .7); }
 addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 250));
 // ---- arayüz ----

@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Hindenburg: Son Uçuş</title>
+<title>Hindenburg: The Last Flight</title>
 <meta name="description" content="Hindenburg: Son Uçuş / The Last Flight / Der letzte Flug. 1937'de geçen hikâyeli dedektif oyunu. © Qulvaris">
 <meta name="theme-color" content="#1c1014">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Hindenburg">
+<meta name="apple-mobile-web-app-title" content="Hindenburg: The Last Flight">
 <meta property="og:title" content="Hindenburg: The Last Flight">
 <meta property="og:image" content="https://zlothex.github.io/Hindenburg-TheLastFlight/icon-512.png">
 <style>
@@ -76,16 +76,28 @@ h1,h2,h3{font-family:Limelight,Georgia,serif;font-weight:400;margin:0;line-heigh
 #toast{position:fixed;left:50%;top:calc(150px + var(--st));transform:translate(-50%,-12px);background:rgba(28,16,20,.95);border:1.5px solid var(--gold);color:#ffe7b4;border-radius:5px;padding:10px 18px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:86vw;text-align:center;z-index:9}#toast.on{opacity:1;transform:translate(-50%,0)}#toast.dn{border-color:#e0604a;color:#ffc4b4}#toast.up{color:#dff2c8}
 #fade{position:fixed;inset:0;background:#0c080c;opacity:0;pointer-events:none;transition:opacity .3s;z-index:7}#fade.on{opacity:1}
 #card{position:fixed;inset:0;background:radial-gradient(circle at 50% 45%,#4a2022,#140a0e 75%);display:grid;place-content:center;justify-items:center;gap:10px;color:#ffe7b4;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s;z-index:8}#card.on{opacity:1}#card h2{font-size:clamp(48px,11vw,110px);text-shadow:0 5px 0 rgba(0,0,0,.4)}#card small{font-size:22px}#card i{width:260px;height:10px;background:linear-gradient(var(--gold),var(--gold)) 0 0/100% 2px no-repeat,linear-gradient(var(--gold),var(--gold)) 50% 7px/50% 2px no-repeat}
-/* dik telefon */
-.pt #st{padding:8px 12px 9px}.pt #clk{font-size:24px}.pt #bt{flex-direction:column}.pt #dat{font-size:13px}.pt #spend{left:auto;right:12px;top:auto;bottom:-26px}
-.pt #act{bottom:auto;top:calc(60% + 14px);max-width:calc(100vw - 32px);width:max-content}.pt #dlg{grid-template-columns:96px 1fr;gap:12px;max-height:66vh;font-size:calc(18px*var(--bs,1))}.pt #dlg.solo{grid-template-columns:1fr}.pt #dc{width:96px;height:111px}.pt #do{grid-column:1/-1;margin-top:0}.pt #dx{display:contents}.pt #cap{top:60%;background:linear-gradient(#2c171a,#140a0e);border-top:3px double var(--gold);padding-top:22px;align-content:start}.pt #title{justify-content:flex-end;align-items:center;text-align:center;gap:14px;background:linear-gradient(transparent 22%,rgba(20,10,16,.88) 62%)}.pt #title h1{font-size:clamp(40px,12.5vw,64px)}.pt #cr{position:static}.pt .rule{margin:12px auto;background-position:50% 0,50% 6px}.pt #toast{top:calc(44% + var(--st))}.pt #ctl{bottom:calc(26px + var(--sb))}.pt #pr{flex-direction:column;align-items:stretch}.pt #pr>div{display:grid;grid-template-columns:1fr 1fr}.pt #pr>#rt{display:flex}.pt #pr .rb{height:84px}
-.pt .stat{grid-template-columns:1fr 1fr}.pt #box{padding:16px 14px}.pt .tab{font-size:14.5px}
+#yt{position:fixed;inset:0;z-index:2147483600;display:grid;place-content:center;justify-items:center;gap:16px;padding:28px;text-align:center;background:radial-gradient(circle at 50% 38%,#5a2826,#1c1014 75%);color:#ffe7b4}#yt[hidden]{display:none}#yt h2{font-size:32px}#yt p{margin:0;max-width:330px;font-size:18px;color:#fbeed0}#yt .ph{width:66px;height:118px;border:4px solid var(--gold);border-radius:14px;margin-bottom:10px;animation:yt 2.4s ease-in-out infinite}@keyframes yt{0%,20%{transform:none}60%,100%{transform:rotate(-90deg)}}
 /* yatay telefon */
 @media(max-height:480px) and (orientation:landscape){#st{padding:6px 12px 7px;width:280px}#clk{font-size:21px}#dat{font-size:13px}#goal{font-size:13px;margin-top:3px}#dlb{margin:3px 0 4px}#bt button,#rm{width:44px;height:44px;padding:10px}#dlg{grid-template-columns:118px 1fr;padding:10px;gap:12px;font-size:calc(16.5px*var(--bs,1));bottom:calc(6px + var(--sb));max-height:94vh}#dlg.solo{padding:12px 18px}#dc{width:118px;height:136px}#dn{font-size:19px}#dr{font-size:13px;margin-bottom:2px}#do{gap:5px;margin-top:6px}#do button{min-height:38px;padding:6px 12px;font-size:calc(15.5px*var(--bs,1))}#act{bottom:calc(20px + var(--sb));padding:10px 18px}#ct{font-size:calc(18px*var(--bs,1));min-height:0}#cap{padding-top:36px;gap:7px}#cap button{min-height:38px;padding:6px 14px}#title{flex-direction:row;align-items:center;justify-content:space-between;gap:10px 24px;padding-top:12px;padding-bottom:12px}#th{flex:1 1 240px}#title h1{font-size:44px}#t3{font-size:16px}#tm{flex:0 0 320px;gap:6px}#tm>button{padding:7px 14px;font-size:17px}#tm .two{gap:5px}#cr{left:calc(24px + var(--sl));right:auto}.rb{width:68px;height:68px;padding:18px}#box{padding:12px 16px}#box h2{font-size:22px;margin-bottom:3px}#box .hint{font-size:14px;margin:1px 0 5px}.book .body{max-height:calc(100dvh - 190px)}#mc{max-height:calc(100dvh - 165px)}.foot{margin-top:7px}.wide{min-height:44px}.col{grid-template-columns:1fr 1fr}#mcv{max-height:26vh;object-fit:cover}#toast{top:96px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style>
 </head>
 <body>
+<div id="yt" hidden role="alert"><div class="ph"></div><h2></h2><p></p><button hidden></button></div>
+<script>
+(function(){
+var q=document.getElementById('yt'),B=q.querySelector('button'),W=[],l=-1;try{l=JSON.parse(localStorage.getItem('hb-set')).lang}catch(e){}
+function txt(){var n=(navigator.language||'en').slice(0,2),i=l>=0?l:n==='tr'?0:n==='de'?2:1,c=matchMedia('(pointer:coarse)').matches;
+q.querySelector('h2').textContent=(c?['Telefonu yan çevir','Turn your phone sideways','Dreh dein Handy quer']:['Pencereyi genişlet','Make the window wider','Mach das Fenster breiter'])[i];
+q.querySelector('p').textContent=c?['Oyun yalnızca yatay oynanır. Ekran dönmüyorsa dönme kilidini kapat.','This game is landscape only. If the screen does not turn, switch off rotation lock.','Das Spiel läuft nur im Querformat. Dreht sich der Bildschirm nicht, schalte die Ausrichtungssperre aus.'][i]:'';
+B.textContent=['Yatay tam ekran aç','Open full screen in landscape','Im Querformat öffnen'][i];B.hidden=!(c&&document.documentElement.requestFullscreen&&screen.orientation&&screen.orientation.lock)}
+var Y=window.YATAY={dik:false,hazir:function(f){Y.dik?W.push(f):f()},dil:function(i){l=i;txt()},bak:function(){Y.dik=innerWidth<innerHeight;q.hidden=!Y.dik;if(!Y.dik)W.splice(0).forEach(function(f){f()});if(Y.olay)Y.olay(Y.dik)}};
+function lock(){try{var p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');p&&p.catch&&p.catch(function(){})}catch(e){}}
+B.onclick=function(){try{document.documentElement.requestFullscreen().then(lock,function(){})}catch(e){}};
+txt();Y.bak();lock();addEventListener('resize',Y.bak);addEventListener('orientationchange',function(){setTimeout(Y.bak,120);setTimeout(Y.bak,500)});
+})();
+</script>
+
 <script data-tekrar="her">
 /*! QULVARIS intro v4 · Işık İzleri (WebGL2 görüntü + sentez ses) · © Qulvaris
   Kullanım: <body> etiketinin hemen altına şu satırı koy:
@@ -603,7 +615,7 @@ try{R=gl2()}catch(e){
 if(!R)R=flat();
 layout();
 if(!calm)requestAnimationFrame(fr);
-run();
+if(window.YATAY)YATAY.hazir(run);else run();
 })();
 
 </script>
@@ -1274,7 +1286,7 @@ const canConf = k => !G.conf.includes(k) && (k === 'velten' ? dd('d_hide') : DED
 const skyMode = () => { const h = hm() / 60; if (G.ch === 3) return h < 14.5 ? 'grey' : 'storm'; return h < 6 || h >= 21 ? 'night' : h < 8.5 ? 'gold' : h < 17 ? 'day' : h < 19.3 ? 'gold' : 'dusk'; };
 // ---- boyut ----
 let PT = 0;
-function resize() { dpr = Math.min(2, devicePixelRatio || 1); const W = innerWidth, H = innerHeight; if (W * H * dpr * dpr > 3.6e6) dpr = Math.max(1, Math.sqrt(3.6e6 / W / H)); cv.width = W * dpr; cv.height = H * dpr; PT = W < H * .82 ? 1 : 0; document.body.classList.toggle('pt', !!PT); document.documentElement.style.setProperty('--bs', CFG.big ? 1.18 : 1); S.W = cv.width; S.H = cv.height; view(); }
+function resize() { dpr = Math.min(2, devicePixelRatio || 1); const W = innerWidth, H = innerHeight; if (W * H * dpr * dpr > 3.6e6) dpr = Math.max(1, Math.sqrt(3.6e6 / W / H)); cv.width = W * dpr; cv.height = H * dpr; PT = 0; document.body.classList.toggle('pt', !!PT); document.documentElement.style.setProperty('--bs', CFG.big ? 1.18 : 1); S.W = cv.width; S.H = cv.height; view(); }
 function view(minW = 0) { const q = PT ? S.H * .6 : S.H; let k = q / 720, vw = S.W / k; if (minW && vw < minW) { k = S.W / minW; vw = minW; } S.k = k; S.vw = vw; S.sh = q; S.top = Math.max(0, (q - 720 * k) * .7); }
 addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 250));
 // ---- arayüz ----
@@ -1416,8 +1428,8 @@ const foot = `<div class="foot"><button class="go" data-x data-f>`, LGN = ['Tür
 const langSeg = () => `<div class="seg">${LGN.map((x, i) => `<button data-l="${i}" class="${i === LG ? 'on' : ''}">${x}</button>`).join('')}</div>`;
 function pauseM() { if (busy || (mode !== 'play' && mode !== 'run')) return; busy = 1; if (RUN) RUN.pause = 1; const again = () => { busy = 0; pauseM(); }, b = modal(`<h2>${u('pause')}</h2><div class="col"><button class="go" data-a="0">${u('resume')}</button><button data-a="1">${u('set')}</button><button data-a="2">${u('help')}</button><button data-a="3">${u('menu')}</button></div><p class="hint">${u('saveinfo')}</p>`, { close: () => { busy = 0; if (RUN) RUN.pause = 0; } }); b.querySelectorAll('[data-a]').forEach(e => e.onclick = () => { sfx('ui'); [mClose, () => settings(again), () => helpM(again), () => { closeM = null; busy = 0; RUN = null; save(); title(); }][+e.dataset.a](); }); }
 function settings(back) { const b = modal(`<h2>${u('set')}</h2><div class="set"><label>${u('mus')}<input type="range" id="s1" min="0" max="100" value="${CFG.mus}"></label><label>${u('sfx')}<input type="range" id="s2" min="0" max="100" value="${CFG.sfx}"></label><div><span>${u('lang')}</span>${langSeg()}</div><div><span>${u('big')}</span><div class="seg"><button data-g="0" class="${CFG.big ? '' : 'on'}">${u('off')}</button><button data-g="1" class="${CFG.big ? 'on' : ''}">${u('on')}</button></div></div>${document.documentElement.requestFullscreen ? `<button data-full>${u('full')}</button>` : ''}</div>${foot}${u('back')}</button></div>`, { close: back || titleUI }); b.querySelector('#s1').oninput = e => { CFG.mus = +e.target.value; auVol(); saveCfg(); }; b.querySelector('#s2').oninput = e => { CFG.sfx = +e.target.value; auVol(); saveCfg(); }; b.querySelectorAll('[data-l]').forEach(e => e.onclick = () => { setLang(+e.dataset.l); settings(back); }); b.querySelectorAll('[data-g]').forEach(e => e.onclick = () => { CFG.big = +e.dataset.g; saveCfg(); resize(); settings(back); }); const f = b.querySelector('[data-full]'); if (f) f.onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }); } catch (e) { } }; b.querySelector('[data-x]').onclick = mClose; }
-function setLang(i) { LG = CFG.lang = i; saveCfg(); rc.clear(); applyLang(); sfx('ui'); }
-function applyLang() { document.documentElement.lang = ['tr', 'en', 'de'][LG]; document.title = T(U.title) + ' ' + T(U.sub); for (const [q, k] of [['#bnb', 'nb'], ['#bmp', 'map'], ['#bmn', 'pause']]) $(q).setAttribute('aria-label', u(k)); $('#rj').textContent = u('jump'); $('#rd').textContent = u('duck'); $('#rh').textContent = u('helpb'); if (RUN) rsync(); if (mode === 'title' && window.hbReady) titleUI(); hud(); }
+function setLang(i) { LG = CFG.lang = i; saveCfg(); YATAY.dil(i); rc.clear(); applyLang(); sfx('ui'); }
+function applyLang() { document.documentElement.lang = ['tr', 'en', 'de'][LG];  for (const [q, k] of [['#bnb', 'nb'], ['#bmp', 'map'], ['#bmn', 'pause']]) $(q).setAttribute('aria-label', u(k)); $('#rj').textContent = u('jump'); $('#rd').textContent = u('duck'); $('#rh').textContent = u('helpb'); if (RUN) rsync(); if (mode === 'title' && window.hbReady) titleUI(); hud(); }
 const textM = (h, body, back) => modal(`<h2>${h}</h2>${body}${foot}${u('back')}</button></div>`, { close: back || titleUI }).querySelector('[data-x]').onclick = mClose;
 const helpM = back => textM(u('help'), `<p class="pre">${esc(u('howto'))}</p>`, back), histM = () => textM(u('hist'), `<p class="pre">${esc(T(HIST))}</p>`);
 function endsM() { const g = endsGot(); textM(`${u('ends')} ${g.length}/5`, `<div class="ends">${Object.keys(END).map(k => `<div class="${g.includes(k) ? 'ok' : ''}"><b>${g.includes(k) ? esc(T(END[k].n)) : '?'}</b><span>${g.includes(k) ? esc(T(END[k].t[2])) : u('e_unk')}</span></div>`).join('')}</div>`); }
@@ -1447,7 +1459,7 @@ function key(k) {
   const s = scope(); if (s) { if (k === 'l') nav(-1, 0); if (k === 'r') nav(1, 0); if (k === 'u') nav(0, -1); if (k === 'd') nav(0, 1); if (k === 'ok') { const a = document.activeElement; s.contains(a) && a.tagName === 'BUTTON' ? a.click() : foc(); } if ((k === 'nb' || k === 'map') && $('#box').classList.contains('book') && mode === 'play') mClose(); return; }
   if (mode === 'run') return runKey(k); if (mode !== 'play') return; if (k === 'ok') act(); if (k === 'nb') notebook(); if (k === 'map') map();
 }
-addEventListener('keydown', e => { if (introOn()) return; const k = KM[e.key]; if (!k || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (e.repeat && !((mini || scope()) && 'lrud'.includes(k))) return; K[k] = 1; key(k); });
+addEventListener('keydown', e => { if (YATAY.dik || introOn()) return; const k = KM[e.key]; if (!k || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (e.repeat && !((mini || scope()) && 'lrud'.includes(k))) return; K[k] = 1; key(k); });
 addEventListener('keyup', e => { const k = KM[e.key]; if (k) K[k] = 0; }); addEventListener('blur', () => { for (const k in K) K[k] = 0; });
 const PB = {}; let padOn = 1, padX = 0;
 function pad() {
@@ -1486,7 +1498,7 @@ function drawCut(k, t, arg) { view(); const full = k === 'title' || mode === 'en
 function drawFace() { const k = $('#dc'), o = c, w = k.width, h = k.height; c = k.getContext('2d'); R(0, 0, w, h, rad(w * .68, h * .3, w, '#c98f4a', '#6a3a22', '#2a1712')); c.globalAlpha = .22; fan(w / 2, h, h * .95, '#f0d48a', 3, 11); c.globalAlpha = 1; bust(LOOK[D.who], w, h, { mood: D.mood, mouth: D.n < D.s.length ? Math.abs(Math.sin(now * 13)) * (.55 + .45 * Math.sin(now * 5)) : 0 }); R(0, 0, w, h, lin(0, 0, 0, h, 'rgba(0,0,0,0)', [.7, 'rgba(0,0,0,0)'], [1, 'rgba(20,8,10,.5)'])); c = o; }
 let last = 0;
 function frame(ts) {
-  requestAnimationFrame(frame); const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts; now += dt; shake = shake > .3 ? shake * .93 : 0; c = cx0; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.lineJoin = 'round'; pad(); if (introOn()) return; if (PT || mode === 'run') R(0, 0, S.W, S.H, '#120c10');
+  requestAnimationFrame(frame); const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts; now += dt; shake = shake > .3 ? shake * .93 : 0; c = cx0; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.lineJoin = 'round'; if (YATAY.dik) return; pad(); if (introOn()) return; if (PT || mode === 'run') R(0, 0, S.W, S.H, '#120c10');
   if (D) { if (D.n < D.s.length) { D.n = Math.min(D.s.length, D.n + dt * 52); const n = D.n | 0; $('#dt').textContent = D.s.slice(0, n); if (n % 3 === 0 && D.last !== n) { D.last = n; const k = LOOK[D.who]; if (k) sfx('blip', k.kid ? 1.9 : k.fem ? 1.45 : k.wide ? .75 : 1); } if (D.n >= D.s.length) dFull(); } if (D?.who) drawFace(); }
   if (mode === 'title') drawCut('title', now); else if (mode === 'end') drawCut('after', now, endK); else if (mode === 'cut') { if (cut) { cut.t += dt; cut.a += dt; if (cut.res && cut.a > cut.end) cut.res('next'); drawCut(cut.k, cut.t, cut.arg); } else R(0, 0, S.W, S.H, '#0c080c'); } else if (mode === 'play') drawPlay(dt); else if (mode === 'run') drawRun(dt); mini?.draw(dt);
 }
@@ -1582,6 +1594,7 @@ function stepRun(r, dt) {
 }
 async function runFail() { const px = RUN.x; busy = 1; await wait(FAST ? 20 : 500); const i = await pick(u('r_fail'), '', [u('retry'), u('menu')], { cl: ['go', ''] }); busy = 0; let cp = G.cp || 0; while (cp < 6 && RPX(cp) + 160 < px) cp++; G.cp = cp; save(); if (i === 1) { RUN = null; return title(); } startRun(cp, 1); }
 // ===== Başlat =====
+YATAY.olay = d => { for (const k in K) K[k] = 0; if (AU.x) (d ? AU.x.suspend() : AU.x.resume()).catch(() => { }); resize(); };
 applyLang(); resize(); requestAnimationFrame(frame); Promise.resolve(document.fonts && Promise.all([document.fonts.load('20px Limelight', 'Aş'), document.fonts.load('700 20px "Alegreya Sans"', 'Aş')])).catch(() => { }).then(() => rc.clear());
 if (window.QulvarisIntro) QulvarisIntro.bitince(title); else title();
 

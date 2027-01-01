@@ -514,5 +514,5 @@ try{R=gl2()}catch(e){
 if(!R)R=flat();
 layout();
 if(!calm)requestAnimationFrame(fr);
-run();
+if(window.YATAY)YATAY.hazir(run);else run();
 })();

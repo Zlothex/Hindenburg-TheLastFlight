@@ -89,5 +89,6 @@ function stepRun(r, dt) {
 }
 async function runFail() { const px = RUN.x; busy = 1; await wait(FAST ? 20 : 500); const i = await pick(u('r_fail'), '', [u('retry'), u('menu')], { cl: ['go', ''] }); busy = 0; let cp = G.cp || 0; while (cp < 6 && RPX(cp) + 160 < px) cp++; G.cp = cp; save(); if (i === 1) { RUN = null; return title(); } startRun(cp, 1); }
 // ===== Başlat =====
+YATAY.olay = d => { for (const k in K) K[k] = 0; if (AU.x) (d ? AU.x.suspend() : AU.x.resume()).catch(() => { }); resize(); };
 applyLang(); resize(); requestAnimationFrame(frame); Promise.resolve(document.fonts && Promise.all([document.fonts.load('20px Limelight', 'Aş'), document.fonts.load('700 20px "Alegreya Sans"', 'Aş')])).catch(() => { }).then(() => rc.clear());
 if (window.QulvarisIntro) QulvarisIntro.bitince(title); else title();

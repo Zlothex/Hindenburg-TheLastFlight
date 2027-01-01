@@ -1,0 +1,14 @@
+<div id="yt" hidden role="alert"><div class="ph"></div><h2></h2><p></p><button hidden></button></div>
+<script>
+(function(){
+var q=document.getElementById('yt'),B=q.querySelector('button'),W=[],l=-1;try{l=JSON.parse(localStorage.getItem('hb-set')).lang}catch(e){}
+function txt(){var n=(navigator.language||'en').slice(0,2),i=l>=0?l:n==='tr'?0:n==='de'?2:1,c=matchMedia('(pointer:coarse)').matches;
+q.querySelector('h2').textContent=(c?['Telefonu yan çevir','Turn your phone sideways','Dreh dein Handy quer']:['Pencereyi genişlet','Make the window wider','Mach das Fenster breiter'])[i];
+q.querySelector('p').textContent=c?['Oyun yalnızca yatay oynanır. Ekran dönmüyorsa dönme kilidini kapat.','This game is landscape only. If the screen does not turn, switch off rotation lock.','Das Spiel läuft nur im Querformat. Dreht sich der Bildschirm nicht, schalte die Ausrichtungssperre aus.'][i]:'';
+B.textContent=['Yatay tam ekran aç','Open full screen in landscape','Im Querformat öffnen'][i];B.hidden=!(c&&document.documentElement.requestFullscreen&&screen.orientation&&screen.orientation.lock)}
+var Y=window.YATAY={dik:false,hazir:function(f){Y.dik?W.push(f):f()},dil:function(i){l=i;txt()},bak:function(){Y.dik=innerWidth<innerHeight;q.hidden=!Y.dik;if(!Y.dik)W.splice(0).forEach(function(f){f()});if(Y.olay)Y.olay(Y.dik)}};
+function lock(){try{var p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');p&&p.catch&&p.catch(function(){})}catch(e){}}
+B.onclick=function(){try{document.documentElement.requestFullscreen().then(lock,function(){})}catch(e){}};
+txt();Y.bak();lock();addEventListener('resize',Y.bak);addEventListener('orientationchange',function(){setTimeout(Y.bak,120);setTimeout(Y.bak,500)});
+})();
+</script>
